@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<title>DownloaderJP · Jesús Palomo</title>
+<meta name="description" content="DownloaderJP: descargador y conversor multimedia para Windows. Guarda vídeos, canciones y listas de reproducción en MP4, MP3, FLAC y más. Descarga y manual.">
+<link rel="icon" href="../assets/logo-jp-icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/logo-jp-icono.svg" alt="">Jesús Palomo</a>
+  <nav class="main" aria-label="Principal"><a href="../index.html#proyectos">Proyectos</a><a href="../index.html#sobre-mi">Sobre mí</a><a href="../cv.html">Currículum</a><a href="../index.html#contacto">Contacto</a></nav>
+</div></header>
+<main class="wrap">
+  <p class="crumb"><a href="../index.html#proyectos">← Proyectos</a></p>
+  <div class="title"><h1>DownloaderJP</h1><span class="badge">v1.0.0</span></div>
+  <p style="margin-top:1rem;font-size:1.2rem" class="muted">Descargador y conversor multimedia para Windows: pega el enlace de un vídeo, una canción o una lista, elige el formato y descarga.</p>
+  <p class="actions"><a class="btn primary" href="https://github.com/JesusPalomoAlcazar/DownloaderJP-releases/releases">Descargar DownloaderJP</a><a class="btn ghost" href="../manuales/DownloaderJP-manual-v1.0.0.pdf">Manual de usuario (PDF)</a></p>
+
+  <figure class="shot"><img src="../assets/img/dj.png" alt="Ventana principal de DownloaderJP con la pantalla Descargar y convertir" width="1600" height="938"><figcaption>Pantalla «Descargar y convertir», lista para pegar un enlace.</figcaption></figure>
+
+  <section aria-labelledby="h-estado">
+    <h2 id="h-estado">Ficha</h2>
+    <dl class="facts">
+      <dt>Versión</dt><dd>1.0.0</dd>
+      <dt>Plataforma</dt><dd>Windows 10 y 11 de 64 bits</dd>
+      <dt>Instalación</dt><dd>Un único archivo <code>DownloaderJP.exe</code> (unos 65 MB, incluye .NET): se descarga y se ejecuta, sin instalador. La primera vez baja solo sus herramientas (yt-dlp, FFmpeg y Deno, unos 200 MB)</dd>
+      <dt>Descarga</dt><dd><a href="https://github.com/JesusPalomoAlcazar/DownloaderJP-releases/releases">GitHub Releases</a></dd>
+      <dt>Manual</dt><dd><a href="../manuales/DownloaderJP-manual-v1.0.0.pdf">Manual de usuario v1.0.0</a> · PDF, 24 páginas, noviembre 2026</dd>
+    </dl>
+    <p class="note" style="margin-top:1.2rem">El ejecutable no está firmado digitalmente, por lo que Windows puede mostrar el aviso «Windows protegió su PC». El manual explica cómo abrirlo.</p>
+  </section>
+
+  <section aria-labelledby="h-car">
+    <h2 id="h-car">Qué hace</h2>
+    <ul class="list">
+      <li><b>Más de mil sitios:</b> YouTube, Vimeo, SoundCloud, X, Instagram, TikTok, Twitch y muchos más, además de enlaces directos a ficheros <code>.mp4</code> o <code>.mp3</code>.</li>
+      <li><b>Vídeo:</b> en MP4, MKV o WebM, eligiendo la resolución (hasta 8K si el sitio la ofrece) con el peso estimado.</li>
+      <li><b>Audio:</b> en MP3, M4A, Opus u OGG, o sin pérdida en FLAC o WAV, con carátula y datos de la canción (título, artista, álbum) dentro del archivo.</li>
+      <li><b>Listas de reproducción</b> completas de una vez.</li>
+      <li><b>Opciones avanzadas:</b> recortar un tramo y descargar solo esa parte, elegir el nombre del archivo y añadir subtítulos.</li>
+      <li><b>Cola de descargas:</b> varias a la vez, con pausa, reanudación donde se quedó y reintento de las que fallan.</li>
+      <li><b>Canciones de Spotify:</b> busca la misma grabación en una fuente sin protección y la guarda con los datos de Spotify.</li>
+      <li><b>Siempre al día:</b> el motor de descarga se actualiza solo y el programa avisa cuando hay una versión nueva.</li>
+    </ul>
+    <p class="muted">Descarga solo contenido propio, libre o del que tengas permiso. DownloaderJP no salta protecciones anticopia (DRM): Netflix, Spotify, Disney+ y similares no se pueden descargar.</p>
+  </section>
+
+  <section aria-labelledby="h-cam">
+    <h2 id="h-cam">Registro de cambios</h2>
+    <ol class="changelog">
+      <li><span class="ver">v1.0.0</span><span class="date">Noviembre 2026</span>
+        <ul class="list"><li>Primera versión pública.</li></ul></li>
+      <!-- Plantilla para cada versión:
+      <li><span class="ver">v1.0.1</span><span class="date">DD/MM/AAAA</span>
+        <ul class="list"><li><b>Novedad:</b> ...</li><li><b>Mejora:</b> ...</li><li><b>Corrección:</b> ...</li></ul></li>
+      -->
+    </ol>
+  </section>
+</main>
+<footer><div class="wrap">© Jesús Palomo Alcázar</div></footer>
+</body>
+</html>
