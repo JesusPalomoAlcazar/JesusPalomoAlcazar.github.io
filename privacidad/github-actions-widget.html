@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<title>Política de privacidad de GitHub Actions Widget · Jesús Palomo</title>
+<meta name="description" content="Política de privacidad de GitHub Actions Widget, el widget de Windows 11 que muestra el gasto de GitHub Actions. Tus datos se quedan en tu equipo: sin telemetría, sin anuncios y sin terceros.">
+<link rel="icon" href="../assets/logo-jp-icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/logo-jp-icono.svg" alt="">Jesús Palomo</a>
+  <nav class="main" aria-label="Principal"><a href="../index.html#proyectos">Proyectos</a><a href="../index.html#sobre-mi">Sobre mí</a><a href="../cv.html">Currículum</a><a href="../index.html#contacto">Contacto</a></nav>
+</div></header>
+<main class="wrap">
+  <p class="crumb"><a href="../index.html">← Inicio</a></p>
+  <div class="title"><h1>Política de privacidad de GitHub Actions Widget</h1><span class="badge">v1.1.0</span></div>
+  <p style="margin-top:1rem;font-size:1.2rem" class="muted">GitHub Actions Widget (en el panel de widgets, «GitHub Actions») es un widget de Windows 11 que muestra el gasto de GitHub Actions de tu cuenta personal y el estado de la última ejecución de los workflows de tus repos. Editor: Jesús Palomo.</p>
+
+  <section aria-labelledby="h-resumen">
+    <h2 id="h-resumen">Resumen</h2>
+    <ul class="list">
+      <li><b>Tus datos se quedan en tu equipo:</b> el widget habla directamente con GitHub desde tu PC y guarda lo que necesita en local.</li>
+      <li><b>Tu token, cifrado:</b> se guarda en el almacén de credenciales de Windows, ligado a tu cuenta de Windows.</li>
+      <li><b>Nada para el desarrollador ni para terceros:</b> sin telemetría, sin analítica, sin anuncios, sin cuentas ni servidores propios.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-datos">
+    <h2 id="h-datos">Qué datos usa</h2>
+    <ul class="list">
+      <li><b>Token de GitHub:</b> lo pegas tú en el widget. Te recomiendo un token <i>fine-grained</i> de solo lectura, con los permisos «Account → Plan: Read-only» y «Actions: Read-only» en los repos que quieras vigilar.</li>
+      <li><b>Datos de tu cuenta de GitHub:</b> con ese token, el widget lee tu nombre de usuario, la facturación de Actions de tu cuenta personal y la última ejecución de los workflows de cada repo que vigilas.</li>
+      <li><b>Tu configuración:</b> los repos que vigilas, la moneda y el resto de opciones del widget.</li>
+    </ul>
+    <p>No recoge ningún otro dato personal.</p>
+  </section>
+
+  <section aria-labelledby="h-donde">
+    <h2 id="h-donde">Dónde se guardan</h2>
+    <ul class="list">
+      <li><b>El token:</b> cifrado en el almacén de credenciales de Windows (PasswordVault), en tu propio equipo. Nunca se escribe en claro en disco, ni en el registro de diagnóstico ni en la configuración.</li>
+      <li><b>settings.json:</b> tu configuración (repos vigilados, moneda, etc.).</li>
+      <li><b>cache.json:</b> el último dato correcto recibido de GitHub, para mostrarlo aunque no haya conexión.</li>
+      <li><b>widget.log:</b> registro de diagnóstico de unos 512 KB como máximo, sin el token ni las cabeceras de las peticiones.</li>
+    </ul>
+    <p>Los tres ficheros están en la carpeta de datos del paquete (<code>LocalState</code>) y nada de eso sale de tu equipo.</p>
+  </section>
+
+  <section aria-labelledby="h-comunica">
+    <h2 id="h-comunica">Con quién se comunica</h2>
+    <p>El widget solo hace dos tipos de conexiones HTTPS, directas desde tu equipo:</p>
+    <ul class="list">
+      <li><b>API de GitHub (https://api.github.com):</b> con tu token, para leer tu usuario, la facturación de tu cuenta personal (<code>/users/{usuario}/settings/billing/usage</code>) y la última ejecución de los workflows de cada repo vigilado (<code>/repos/{propietario}/{repo}/actions/runs</code>). Solo lee; no cambia nada en GitHub. El uso de esos datos por parte de GitHub se rige por su propia declaración de privacidad.</li>
+      <li><b>Banco Central Europeo (https://www.ecb.europa.eu):</b> descarga el tipo de cambio diario público para mostrarte el gasto en euros. Esa petición no lleva ningún dato tuyo.</li>
+    </ul>
+    <p>El paquete solo pide dos permisos: <code>internetClient</code>, para conectarse a la red, y <code>runFullTrust</code>, que necesita el ejecutable del proveedor de widgets.</p>
+  </section>
+
+  <section aria-labelledby="h-no">
+    <h2 id="h-no">Lo que no hace</h2>
+    <ul class="list">
+      <li><b>Sin telemetría ni analítica:</b> no mide cómo usas el widget ni envía estadísticas.</li>
+      <li><b>Sin anuncios.</b></li>
+      <li><b>Sin terceros:</b> no envía nada al desarrollador ni a nadie más. No hay cuentas ni servidores propios.</li>
+      <li><b>No va dirigido a menores</b> y no recoge datos personales más allá de lo que la API de GitHub devuelve sobre tu propia cuenta, que se queda en tu equipo.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-borrar">
+    <h2 id="h-borrar">Cómo borrar tus datos</h2>
+    <ul class="list">
+      <li><b>El token:</b> pulsa «Borrar token» en la configuración del widget. Conviene que lo revoques también en GitHub (Settings → Developer settings → Personal access tokens).</li>
+      <li><b>Configuración, caché y registro:</b> desinstala el widget y Windows borra su carpeta de datos con todo su contenido.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-cambios">
+    <h2 id="h-cambios">Cambios en esta política</h2>
+    <p>Si el widget cambia la forma de tratar tus datos, esta página se actualizará y cambiará la fecha de abajo.</p>
+    <p class="muted">Última actualización: 18/12/2026.</p>
+  </section>
+
+  <section aria-labelledby="h-contacto">
+    <h2 id="h-contacto">Contacto</h2>
+    <p>Si tienes cualquier duda sobre esta política, escríbeme a <a href="mailto:jesusm.palomo@gmail.com">jesusm.palomo@gmail.com</a> o visita <a href="https://jesuspalomoalcazar.github.io/">jesuspalomoalcazar.github.io</a>.</p>
+  </section>
+</main>
+<footer><div class="wrap">© Jesús Palomo Alcázar</div></footer>
+</body>
+</html>
